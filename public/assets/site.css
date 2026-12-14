@@ -847,3 +847,16 @@ body:has(.hx) .nav:not(.sc):not(:has(.dd:hover)):not(:has(.dd:focus-within)):not
 .hx-acts{flex-wrap:wrap;row-gap:12px}.hx-cta,.hx-call{white-space:nowrap}
 @media (max-width:900px){.hx-copy{bottom:clamp(150px,18svh,176px)}}
 @media (max-width:640px){.hx-eye{display:none}.hx-copy{bottom:128px}}
+@media (max-width:640px){
+ .hx-eye{display:flex;font-size:12px;line-height:1.4;margin-bottom:14px}
+ .hx-copy .hx-side p:not(.qn){display:block;font-size:15px;line-height:1.55;margin:0 0 20px}
+ .hx-copy .hx-side{margin-top:16px}
+ .hx-copy .qn{display:flex;margin-top:14px;font-size:12px}
+ .hx-copy .hx-side p.qn{font-size:12px}
+ .hx-stage{min-height:600px}
+ .hx-stage::before{background:linear-gradient(180deg,rgba(8,8,8,.45) 0%,rgba(8,8,8,0) 14%,rgba(8,8,8,.15) 22%,rgba(8,8,8,.74) 42%,rgba(8,8,8,.9) 100%)}
+}
+@media (max-width:640px){
+ .hx-stage::before{background:linear-gradient(180deg,rgba(8,8,8,.5) 0%,rgba(8,8,8,.12) 11%,rgba(8,8,8,.6) 22%,rgba(8,8,8,.84) 42%,rgba(8,8,8,.9) 100%)}
+ .hx-copy .qn{align-items:flex-start}.hx-copy .qn::before{margin-top:5px}
+}
