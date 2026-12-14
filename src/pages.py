@@ -125,16 +125,17 @@ def home(p):
     tabs = ''.join(f'<button type="button" role="tab" class="hx-t{" on" if i==0 else ""}" aria-selected="{"true" if i==0 else "false"}" data-i="{i}" data-cap="{E(x(*cap))}"><svg viewBox="0 0 24 24" aria-hidden="true">{HX_I[ic]}</svg><span>{x(*lab)}</span><i></i></button>' for i,(k,ic,lab,cap,pos) in enumerate(HX))
     slides = ''.join(f'<figure class="hx-s{" on" if i==0 else ""}" aria-hidden="{"false" if i==0 else "true"}">{p.img(k, x(*cap), "100vw", eager=(i==0), style="object-position:"+pos)}</figure>' for i,(k,ic,lab,cap,pos) in enumerate(HX))
     body = f'''<section class="hx" aria-label="Phil-Andreou Signs and Digital Printing">
- <div class="wrap hx-top">
-  <h1 class="hx-h"><span class="ln"><span>{x('See the <em>bigger</em> picture.','Δείτε τη <em>μεγάλη</em> εικόνα.')}</span></span></h1>
-  <div class="hx-side">
-   <p>{x('Signs, vehicle wraps, hoardings and displays for the brands and builders of Cyprus. Designed, printed and installed by one team.','Πινακίδες, επενδύσεις οχημάτων, περιφράξεις και συστήματα προβολής για τις εταιρείες και τους κατασκευαστές της Κύπρου. Σχεδιασμός, εκτύπωση και τοποθέτηση από μία ομάδα.')}</p>
-   <div class="hx-acts"><a class="nav-cta hx-cta" href="{p.u('contact.html')}">{x('Get a quote','Ζητήστε προσφορά')}</a><a class="hx-call" href="{TELH}">{x('or call 25 865 000','ή καλέστε 25 865 000')}</a></div>
-   {NOTE(p, 'hero-qn')}
-  </div>
- </div>
  <div class="hx-stage">
   <div class="hx-slides">{slides}</div>
+ <div class="wrap hx-copy">
+   <p class="hx-eye">{x('Signs &amp; digital printing · Limassol, since 1987','Πινακίδες &amp; ψηφιακές εκτυπώσεις · Λεμεσός, από το 1987')}</p>
+   <h1 class="hx-h"><span class="ln"><span>{x('See the <em>bigger</em> picture.','Δείτε τη <em>μεγάλη</em> εικόνα.')}</span></span></h1>
+   <div class="hx-side">
+    <p>{x('Signs, vehicle wraps, hoardings and displays for the brands and builders of Cyprus. Designed, printed and installed by one team.','Πινακίδες, επενδύσεις οχημάτων, περιφράξεις και συστήματα προβολής για τις εταιρείες και τους κατασκευαστές της Κύπρου. Σχεδιασμός, εκτύπωση και τοποθέτηση από μία ομάδα.')}</p>
+    <div class="hx-acts"><a class="nav-cta hx-cta" href="{p.u('contact.html')}">{x('Get a quote','Ζητήστε προσφορά')}</a><a class="hx-call" href="{TELH}">{x('or call 25 865 000','ή καλέστε 25 865 000')}</a></div>
+    {NOTE(p, 'hero-qn')}
+   </div>
+  </div>
   <p class="hx-cap" aria-live="polite"><span>{x(*HX[0][3])}</span></p>
   <div class="hx-bar"><div class="wrap"><div class="hx-tabs" role="tablist" aria-label="{x('What we make','Τι φτιάχνουμε')}">{tabs}</div></div></div>
  </div>
