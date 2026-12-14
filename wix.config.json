@@ -1,0 +1,7 @@
+{
+  "projectType": "Site",
+  "siteId": "89f17a4e-da23-470a-a52a-339ab20a7e72",
+  "site": {
+    "outputDirectory": "./public"
+  }
+}
