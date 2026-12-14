@@ -139,7 +139,7 @@ def header(p, active):
     other = 'el' if p.lang == 'en' else 'en'
     lang = (f'<div class="lang" role="group" aria-label="{x("Language","Γλώσσα")}">'
             f'<a href="{p.u(p.path,"en")}" hreflang="en" lang="en"{" class=\"on\" aria-current=\"true\"" if p.lang=="en" else ""}>EN</a>'
-            f'<a href="{p.u(p.path,"el")}" hreflang="el" lang="el"{" class=\"on\" aria-current=\"true\"" if p.lang=="el" else ""}>ΕΛ</a></div>')
+            f'<span aria-hidden="true">/</span><a href="{p.u(p.path,"el")}" hreflang="el" lang="el"{" class=\"on\" aria-current=\"true\"" if p.lang=="el" else ""}>ΕΛ</a></div>')
     drawer = ''.join(f'<a href="{h}">{l}{ICON("arrow")}</a>' for h, l in [
         (p.u('services.html'), x('Services','Υπηρεσίες')), (p.u('about.html'), x('About','Η εταιρεία')),
         (p.u('work.html'), x('Work','Έργα')), (p.u('news.html'), x('News','Νέα')),
@@ -155,7 +155,8 @@ def header(p, active):
    </nav>
    <div class="nav-r">
     {lang}
-    <a class="btn btn-r" href="{p.u('contact.html')}"><span class="bt">{x('Get a quote','Ζητήστε προσφορά')}</span><span class="bi" style="margin:0 0 0 3px">{ICON('arrow')}</span></a>
+    <a class="nav-tel" href="{TELH}">{TEL}</a>
+    <a class="nav-cta" href="{p.u('contact.html')}">{x('Get a quote','Ζητήστε προσφορά')}</a>
     <button class="burger" type="button" aria-label="{x('Open menu','Άνοιγμα μενού')}" data-close="{x('Close menu','Κλείσιμο μενού')}" aria-expanded="false" aria-controls="drawer">{ICON('menu')}</button>
    </div>
   </div>
