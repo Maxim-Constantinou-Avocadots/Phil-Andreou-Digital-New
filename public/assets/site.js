@@ -41,6 +41,7 @@ if(bg){const lo=bg.getAttribute('aria-label'),lc=bg.dataset.close;
  const setM=o=>{dr.classList.toggle('open',o);nav.classList.toggle('open',o);document.documentElement.classList.toggle('m-open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?lc:lo)};
  bg.addEventListener('click',()=>setM(!dr.classList.contains('open')));
  dr.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+ const acc=dr.querySelector('.dr-acc');if(acc)acc.addEventListener('click',()=>{const o=acc.getAttribute('aria-expanded')!=='true';acc.setAttribute('aria-expanded',o);dr.querySelector('.dr-sv').classList.toggle('on',o)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){setM(false);bg.focus()}});
  addEventListener('resize',()=>{if(innerWidth>1080&&dr.classList.contains('open'))setM(false)});}
 
