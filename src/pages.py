@@ -2,6 +2,29 @@ import re
 from core import *
 from content import *
 
+HX_I = {
+'bus':'<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>',
+'building':'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+'type':'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
+'construction':'<rect x="2" y="6" width="20" height="8" rx="1"/><path d="M17 14v7"/><path d="M7 14v7"/><path d="M17 3v3"/><path d="M7 3v3"/><path d="M10 14 2.3 6.3"/><path d="m14 6 7.7 7.7"/><path d="m8 6 8 8"/>',
+'stand':'<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',
+'window':'<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
+'signpost':'<path d="M12 13v8"/><path d="M12 3v3"/><path d="M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z"/>',
+'layers':'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+'store':'<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/>',
+}
+HX = [
+ ('bus','bus',('Vehicle signs','Σήμανση οχημάτων'),('Bus wrap, Limassol','Επένδυση λεωφορείου, Λεμεσός'),'50% 62%'),
+ ('hero-facade','building',('Building wraps','Επενδύσεις κτιρίων'),('Full facade graphics, Limassol','Γραφικά πρόσοψης, Λεμεσός'),'42% 50%'),
+ ('letters-3d','type',('3D letters','3D γράμματα'),('Built-up letters, medical centre','Ανάγλυφα γράμματα, ιατρικό κέντρο'),'50% 45%'),
+ ('hoarding-big','construction',('Hoardings','Περιφράξεις'),('Site hoarding, seafront development','Περίφραξη εργοταξίου, παραλιακό έργο'),'50% 55%'),
+ ('expo-telecom','stand',('Exhibition stands','Περίπτερα εκθέσεων'),('Telecom stand, trade fair','Περίπτερο τηλεπικοινωνιών, έκθεση'),'50% 40%'),
+ ('frosted','window',('Window graphics','Γραφικά τζαμιών'),('Frosted glass manifestation, office','Αμμοβολή σε τζάμια γραφείου'),'50% 50%'),
+ ('office-sign','signpost',('Office signs','Πινακίδες γραφείων'),('Acrylic reception signs','Ακρυλικές πινακίδες υποδοχής'),'50% 40%'),
+ ('acrylic-shelves','layers',('Acrylic displays','Ακρυλικές προθήκες'),('Acrylic book display, retail','Ακρυλική προθήκη βιβλίων, κατάστημα'),'50% 45%'),
+ ('cutout','store',('Shop displays','Σημεία πώλησης'),('Life-size cutout, store entrance','Ομοίωμα φυσικού μεγέθους, είσοδος καταστήματος'),'50% 30%'),
+]
+
 def fmt_date(p, d):
     y, m, dd = d.split('-')
     en = ['January','February','March','April','May','June','July','August','September','October','November','December']
@@ -99,29 +122,24 @@ def home(p):
     thumbs = ''.join(f'<button type="button" class="{"on" if i==0 else ""}" aria-label="{x("Show","Προβολή")} {E(x(*s["title"]))}">{p.img(s["imgs"][0], "", "92px")}<i></i></button>' for i,s in enumerate(sl))
     P = ICON('plus')
     faqs = ''.join(f'<details class="rv"><summary>{x(*q)}{P}</summary><div class="ans"><p>{x(*a)}</p></div></details>' for q,a in HOME_FAQ)
-    body = f'''<section class="hero">
- <div class="wrap hero-g">
-  <div class="hero-l">
-   <p class="label">{x('Signs &amp; Digital Printing Solutions · Limassol','Signs &amp; Digital Printing Solutions · Λεμεσός')}</p>
-   <h1>{x('<span class="ln"><span>See the</span></span><span class="ln"><span><em>bigger</em> picture.</span></span>','<span class="ln"><span>Δείτε τη</span></span><span class="ln"><span><em>μεγάλη</em> εικόνα.</span></span>')}</h1>
-   <p class="lead">{x('Signage, vehicle wraps, hoardings and displays for the brands and builders of Cyprus. Designed, printed and installed by one team, in our own 2,400 m² facility.','Πινακίδες, επενδύσεις οχημάτων, περιφράξεις και συστήματα προβολής για τις εταιρείες και τους κατασκευαστές της Κύπρου. Σχεδιασμός, εκτύπωση και τοποθέτηση από μία ομάδα, στις δικές μας εγκαταστάσεις των 2.400 m².')}</p>
-   <div class="hero-acts">
-    {btn(p.u('contact.html'), x('Get a quote','Ζητήστε προσφορά'))}
-    {btn(TELH, CALL(p), 'l', 'phone')}
-   </div>
+    tabs = ''.join(f'<button type="button" role="tab" class="hx-t{" on" if i==0 else ""}" aria-selected="{"true" if i==0 else "false"}" data-i="{i}" data-cap="{E(x(*cap))}"><svg viewBox="0 0 24 24" aria-hidden="true">{HX_I[ic]}</svg><span>{x(*lab)}</span><i></i></button>' for i,(k,ic,lab,cap,pos) in enumerate(HX))
+    slides = ''.join(f'<figure class="hx-s{" on" if i==0 else ""}" aria-hidden="{"false" if i==0 else "true"}">{p.img(k, x(*cap), "100vw", eager=(i==0), style="object-position:"+pos)}</figure>' for i,(k,ic,lab,cap,pos) in enumerate(HX))
+    body = f'''<section class="hx" aria-label="Phil-Andreou Signs and Digital Printing">
+ <div class="wrap hx-top">
+  <h1 class="hx-h"><span class="ln"><span>{x('See the <em>bigger</em> picture.','Δείτε τη <em>μεγάλη</em> εικόνα.')}</span></span></h1>
+  <div class="hx-side">
+   <p>{x('Signs, vehicle wraps, hoardings and displays for the brands and builders of Cyprus. Designed, printed and installed by one team.','Πινακίδες, επενδύσεις οχημάτων, περιφράξεις και συστήματα προβολής για τις εταιρείες και τους κατασκευαστές της Κύπρου. Σχεδιασμός, εκτύπωση και τοποθέτηση από μία ομάδα.')}</p>
+   <div class="hx-acts"><a class="nav-cta hx-cta" href="{p.u('contact.html')}">{x('Get a quote','Ζητήστε προσφορά')}</a><a class="hx-call" href="{TELH}">{x('or call 25 865 000','ή καλέστε 25 865 000')}</a></div>
    {NOTE(p, 'hero-qn')}
-   <div class="proof">
-    <a class="g-rev" href="{MAPS}" target="_blank" rel="noopener" aria-label="{x('Rated 5.0 out of 5 from 10 Google reviews','Βαθμολογία 5,0 στα 5 από 10 κριτικές Google')}">
-     <span class="g">{GOOGLE_G}</span>
-     <span><span class="st">{x('5.0','5,0')}<i>{'<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>'*5}</i></span><small>{x('10 Google reviews','10 κριτικές Google')}</small></span>
-    </a>
-    <ul class="facts"><li><b>1987</b><span>{x('Group founded','Ίδρυση ομίλου')}</span></li><li><b>{x('2,400 m²','2.400 m²')}</b><span>{x('Own facility','Δικές μας εγκαταστάσεις')}</span></li><li><b>17</b><span>{x('Product lines','Κατηγορίες προϊόντων')}</span></li></ul>
-   </div>
-  </div>
-  <div class="hero-media" id="heroMedia" data-px>
-   <div class="hm-in"><div class="hm-px">{p.img('hero-facade', x('Full building facade graphics produced and installed by Phil-Andreou','Γραφικά ολόκληρης πρόσοψης κτιρίου από την Phil-Andreou'), '(max-width:1080px) 100vw, 58vw', eager=True)}</div></div>
   </div>
  </div>
+ <div class="hx-stage">
+  <div class="hx-slides">{slides}</div>
+  <p class="hx-cap" aria-live="polite"><span>{x(*HX[0][3])}</span></p>
+  <div class="hx-bar"><div class="wrap"><div class="hx-tabs" role="tablist" aria-label="{x('What we make','Τι φτιάχνουμε')}">{tabs}</div></div></div>
+ </div>
+</section>
+<section class="hx-trust" style="padding-top:clamp(28px,4vw,48px)">
  <div class="wrap">
   <div class="trust">
    <p class="trust-h mono">{x('Trusted by brands across Cyprus','Μας εμπιστεύονται εταιρείες σε όλη την Κύπρο')}</p>
