@@ -597,3 +597,28 @@ body:has(.hx) .nav:not(.sc):not(:has(.dd:hover)):not(:has(.dd:focus-within)):not
 .art-note a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .fe{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:#FBECEC;color:#9B1C1C;font:400 14px/1.5 Inter,sans-serif}
 #send[disabled]{opacity:.7;cursor:progress}
+
+/* ===== Hero v3: split hero (text left, photo right) with service boxes underneath ===== */
+.hero[data-hx] .hero-g{min-height:min(calc(100vh - 300px),660px)}
+.hero[data-hx] .hx-slides{position:absolute;inset:0}
+.hero[data-hx] .hx-s{position:absolute;inset:0;margin:0}
+.hero[data-hx] .hm-in .hx-s img{animation:none;transform:scale(1.08);transition:transform 7s cubic-bezier(.2,.6,.3,1)}
+.hero[data-hx] .hm-in .hx-s.on img{transform:scale(1)}
+.hero[data-hx] .hx-cap{position:absolute;z-index:3;left:16px;right:auto;top:auto;bottom:16px;margin:0;display:block}
+.hero[data-hx] .hx-cap span{background:var(--paper);box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+.hxs-row{margin-top:clamp(16px,2.4vh,24px)}
+.hxs-row .hx-tabs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
+.hxs-row .hx-t{width:auto;height:112px;background:#fff;border:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.hxs-row .hx-t:hover{background:#fff;border-color:#cfcac1;transform:translateY(-2px)}
+.hxs-row .hx-t.on{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (max-width:1240px){.hxs-row .hx-t{height:104px;padding:12px}.hxs-row .hx-t span{font-size:12px}}
+@media (max-width:1080px){.hero[data-hx] .hero-g{min-height:0}}
+@media (max-width:900px){
+ .hxs-row .hx-tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .hxs-row .hx-t{scroll-snap-align:start;flex:none;width:calc((100% - 5*8px)/6);height:auto;aspect-ratio:1}
+}
+@media (max-width:640px){
+ .hxs-row .hx-t{width:calc((100% - 3*8px)/4);padding:10px}
+ .hero[data-hx] .hx-cap{left:12px;bottom:12px}
+}
+.hero[data-hx] .hx-slides::after,.hero[data-hx] .hx-slides::before{display:none!important}

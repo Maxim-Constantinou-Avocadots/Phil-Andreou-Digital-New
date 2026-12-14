@@ -124,24 +124,32 @@ def home(p):
     P = ICON('plus')
     faqs = ''.join(f'<details class="rv"><summary>{x(*q)}{P}</summary><div class="ans"><p>{x(*a)}</p></div></details>' for q,a in HOME_FAQ)
     tabs = ''.join(f'<button type="button" role="tab" class="hx-t{" on" if i==0 else ""}" aria-selected="{"true" if i==0 else "false"}" data-i="{i}" data-cap="{E(x(*cap))}"><svg viewBox="0 0 24 24" aria-hidden="true">{HX_I[ic]}</svg><span>{x(*lab)}</span><i></i></button>' for i,(k,ic,lab,cap,pos) in enumerate(HX))
-    slides = ''.join(f'<figure class="hx-s{" on" if i==0 else ""}" aria-hidden="{"false" if i==0 else "true"}">{p.img(k, x(*cap), "100vw", eager=(i==0), style="object-position:"+pos)}</figure>' for i,(k,ic,lab,cap,pos) in enumerate(HX))
-    body = f'''<section class="hx" aria-label="Phil-Andreou Signs and Digital Printing">
- <div class="hx-stage">
-  <div class="hx-slides">{slides}</div>
- <div class="wrap hx-copy">
-   <p class="hx-eye">{x('Signs &amp; digital printing · Limassol, since 1987','Πινακίδες &amp; ψηφιακές εκτυπώσεις · Λεμεσός, από το 1987')}</p>
-   <h1 class="hx-h"><span class="ln"><span>{x('See the <em>bigger</em> picture.','Δείτε τη <em>μεγάλη</em> εικόνα.')}</span></span></h1>
-   <div class="hx-side">
-    <p>{x('Signs, vehicle wraps, hoardings and displays for the brands and builders of Cyprus. Designed, printed and installed by one team.','Πινακίδες, επενδύσεις οχημάτων, περιφράξεις και συστήματα προβολής για τις εταιρείες και τους κατασκευαστές της Κύπρου. Σχεδιασμός, εκτύπωση και τοποθέτηση από μία ομάδα.')}</p>
-    <div class="hx-acts"><a class="nav-cta hx-cta" href="{p.u('contact.html')}">{x('Get a quote','Ζητήστε προσφορά')}</a><a class="hx-call" href="{TELH}">{x('or call 25 865 000','ή καλέστε 25 865 000')}</a></div>
-    {NOTE(p, 'hero-qn')}
+    slides = ''.join(f'<figure class="hx-s{" on" if i==0 else ""}" aria-hidden="{"false" if i==0 else "true"}">{p.img(k, x(*cap), "(max-width:1080px) 100vw, 58vw", eager=(i==0), style="object-position:"+pos)}</figure>' for i,(k,ic,lab,cap,pos) in enumerate(HX))
+    body = f'''<section class="hero" data-hx>
+ <div class="wrap hero-g">
+  <div class="hero-l">
+   <p class="label">{x('Signs &amp; Digital Printing Solutions · Limassol','Signs &amp; Digital Printing Solutions · Λεμεσός')}</p>
+   <h1>{x('<span class="ln"><span>See the</span></span><span class="ln"><span><em>bigger</em> picture.</span></span>','<span class="ln"><span>Δείτε τη</span></span><span class="ln"><span><em>μεγάλη</em> εικόνα.</span></span>')}</h1>
+   <p class="lead">{x('Signage, vehicle wraps, hoardings and displays for the brands and builders of Cyprus. Designed, printed and installed by one team, in our own 2,400 m² facility.','Πινακίδες, επενδύσεις οχημάτων, περιφράξεις και συστήματα προβολής για τις εταιρείες και τους κατασκευαστές της Κύπρου. Σχεδιασμός, εκτύπωση και τοποθέτηση από μία ομάδα, στις δικές μας εγκαταστάσεις των 2.400 m².')}</p>
+   <div class="hero-acts">
+    {btn(p.u('contact.html'), x('Get a quote','Ζητήστε προσφορά'))}
+    {btn(TELH, CALL(p), 'l', 'phone')}
+   </div>
+   {NOTE(p, 'hero-qn')}
+   <div class="proof">
+    <a class="g-rev" href="{MAPS}" target="_blank" rel="noopener" aria-label="{x('Rated 5.0 out of 5 from 10 Google reviews','Βαθμολογία 5,0 στα 5 από 10 κριτικές Google')}">
+     <span class="g">{GOOGLE_G}</span>
+     <span><span class="st">{x('5.0','5,0')}<i>{'<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>'*5}</i></span><small>{x('10 Google reviews','10 κριτικές Google')}</small></span>
+    </a>
+    <ul class="facts"><li><b>1987</b><span>{x('Group founded','Ίδρυση ομίλου')}</span></li><li><b>{x('2,400 m²','2.400 m²')}</b><span>{x('Own facility','Δικές μας εγκαταστάσεις')}</span></li><li><b>17</b><span>{x('Product lines','Κατηγορίες προϊόντων')}</span></li></ul>
    </div>
   </div>
-  <p class="hx-cap" aria-live="polite"><span>{x(*HX[0][3])}</span></p>
-  <div class="hx-bar"><div class="wrap"><div class="hx-tabs" role="tablist" aria-label="{x('What we make','Τι φτιάχνουμε')}">{tabs}</div></div></div>
+  <div class="hero-media" id="heroMedia" data-px>
+   <div class="hm-in"><div class="hm-px"><div class="hx-slides">{slides}</div></div></div>
+   <p class="hx-cap" aria-live="polite"><span>{x(*HX[0][3])}</span></p>
+  </div>
  </div>
-</section>
-<section class="hx-trust" style="padding-top:clamp(28px,4vw,48px)">
+ <div class="wrap hxs-row"><div class="hx-tabs" role="tablist" aria-label="{x('What we make','Τι φτιάχνουμε')}">{tabs}</div></div>
  <div class="wrap">
   <div class="trust">
    <p class="trust-h mono">{x('Trusted by brands across Cyprus','Μας εμπιστεύονται εταιρείες σε όλη την Κύπρο')}</p>
