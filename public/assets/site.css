@@ -961,34 +961,20 @@ body:has(.hx) .nav:not(.sc):not(:has(.dd:hover)):not(:has(.dd:focus-within)):not
 .hero[data-hx] .hero-qn{margin-top:18px}
 .hero[data-hx] .proof small,.hero[data-hx] .proof .facts span{font:400 13.5px/1.35 Inter,sans-serif!important;letter-spacing:-.003em!important;text-transform:none!important;color:var(--mute,#6b6a66)!important}
 .hero[data-hx] .proof .facts b,.hero[data-hx] .proof .st{font-weight:400}
-.hxs-row{margin-top:clamp(28px,3.4vw,44px)}
-.hxs-row .hx-tabs{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:0 18px!important;border-top:1px solid var(--line);padding:0!important;overflow:visible}
-.hxs-row .hx-t{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:9px;padding:18px 0 6px;cursor:pointer;color:#8b8a85;font:400 14.5px/1.25 Inter,sans-serif;letter-spacing:-.005em;opacity:0;transform:translateY(10px);animation:hxT .9s var(--out) forwards;transition:color .35s}
-.hxs-row .hx-t svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;opacity:.8}
-.hxs-row .hx-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hxs-row .hx-t:hover{color:var(--ink)}
-.hxs-row .hx-t.on,.hxs-row .hx-t[aria-selected="true"]{color:var(--ink);background:none!important}
-.hxs-row .hx-t:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
-.hxs-row .hx-t i{position:absolute!important;left:0;right:auto;top:-1px!important;bottom:auto!important;height:2px!important;margin:0!important;border-radius:0!important}
-.hero[data-hx].paused .hx-t.on i{animation-play-state:paused}
-.hero[data-hx].stopped .hx-t.on i{animation:none}
-@media (max-width:1240px){.hxs-row .hx-t svg{display:none}}
-@media (max-width:900px){
- .hxs-row .hx-tabs{display:flex!important;gap:0 26px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad,20px)*-1);padding:0 var(--pad,20px)!important;border-top:0;box-shadow:inset 0 1px 0 var(--line)}
- .hxs-row .hx-tabs::-webkit-scrollbar{display:none}
- .hxs-row .hx-t{width:auto!important;height:auto!important;flex:none;scroll-snap-align:start}
- .hxs-row .hx-t svg{display:block}
-}
-.hxs-row .hx-tabs{grid-template-columns:repeat(9,auto)!important;justify-content:space-between}
-.hxs-row .hx-t span{overflow:visible}
-@media (max-width:1400px){html[lang="el"] .hxs-row .hx-t svg{display:none}}
 .mbar{gap:8px!important}
 .mbar .mb-cta,.mbar .mb-tel{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;font:500 15px/1 Inter,sans-serif;letter-spacing:-.005em;text-transform:none}
 .mbar .mb-cta{flex:1;background:var(--ink);color:#fff}
 .mbar .mb-tel{flex:none;padding:0 20px;background:#fff;color:var(--ink);border:1px solid var(--line)}
 .mbar .mb-tel .ic{width:16px;height:16px}
-html[lang="el"] .hxs-row .hx-tabs{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:0 14px!important}
-html[lang="el"] .hxs-row .hx-t span{white-space:normal}
-@media (max-width:900px){html[lang="el"] .hxs-row .hx-t span{white-space:nowrap}}
 .trust-h{font:400 14px/1.4 Inter,sans-serif!important;letter-spacing:-.003em!important;text-transform:none!important;color:var(--mute,#6b6a66)!important}
 .sv-tabs a{flex:none!important;min-width:max-content}.sv-tabs .wrap>div{min-width:0;max-width:100%}
+.hxs-row .hx-t{background:#ECEAE4!important;border:0!important;box-shadow:none!important;border-radius:12px;transition:background .35s var(--out),color .35s var(--out),transform .45s var(--out)}
+.hxs-row .hx-t:hover{background:#E3E0D9!important;border:0!important;transform:translateY(-2px)}
+.hxs-row .hx-t.on{background:var(--ink)!important;color:#fff}
+.hxs-row .hx-t span{font:500 14px/1.25 Inter,sans-serif;letter-spacing:-.01em;text-transform:none}
+.hxs-row .hx-t svg{opacity:.85}
+.hxs-row .hx-t{overflow:hidden}.hxs-row .hx-t i{left:0!important;right:auto;width:100%!important;bottom:0!important;top:auto!important;height:3px!important;border-radius:0}
+.hero[data-hx].paused .hx-t.on i{animation-play-state:paused}
+.hero[data-hx].stopped .hx-t.on i{animation:none}
+@media (max-width:1240px){.hxs-row .hx-t span{font-size:12.5px}}
+@media (max-width:640px){.hxs-row .hx-t span{font-size:12px}}
