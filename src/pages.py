@@ -103,7 +103,7 @@ def quote_section(p, pre=None, svc_name=None):
 def clients_row(p, cls=''):
     x = p.x
     return f'''<section class="{cls}"><div class="wrap"><div class="trust">
-   <p class="trust-h mono">{x('Trusted by brands across Cyprus','Μας εμπιστεύονται εταιρείες σε όλη την Κύπρο')}</p>
+   <p class="trust-h">{x('Trusted by brands across Cyprus','Μας εμπιστεύονται εταιρείες σε όλη την Κύπρο')}</p>
    <ul data-st>{''.join(f'<li>{t}</li>' for t in CLIENTS)}</ul>
   </div></div></section>'''
 
@@ -128,12 +128,12 @@ def home(p):
     body = f'''<section class="hero" data-hx>
  <div class="wrap hero-g">
   <div class="hero-l">
-   <p class="label">{x('Signs &amp; Digital Printing Solutions · Limassol','Signs &amp; Digital Printing Solutions · Λεμεσός')}</p>
+   <p class="h-eyebrow">{x('Signs and digital printing in Limassol, since 1987','Πινακίδες και ψηφιακή εκτύπωση στη Λεμεσό, από το 1987')}</p>
    <h1>{x('<span class="ln"><span>See the</span></span><span class="ln"><span><em>bigger</em> picture.</span></span>','<span class="ln"><span>Δείτε τη</span></span><span class="ln"><span><em>μεγάλη</em> εικόνα.</span></span>')}</h1>
    <p class="lead">{x('Signage, vehicle wraps, hoardings and displays for the brands and builders of Cyprus. Designed, printed and installed by one team, in our own 2,400 m² facility.','Πινακίδες, επενδύσεις οχημάτων, περιφράξεις και συστήματα προβολής για τις εταιρείες και τους κατασκευαστές της Κύπρου. Σχεδιασμός, εκτύπωση και τοποθέτηση από μία ομάδα, στις δικές μας εγκαταστάσεις των 2.400 m².')}</p>
-   <div class="hero-acts">
-    {btn(p.u('contact.html'), x('Get a quote','Ζητήστε προσφορά'))}
-    {btn(TELH, CALL(p), 'l', 'phone')}
+   <div class="h-acts">
+    <a class="h-cta" href="{p.u('contact.html')}">{x('Get a quote','Ζητήστε προσφορά')}</a>
+    <a class="h-tel" href="{TELH}">{x('or call','ή καλέστε')} <span>25 865 000</span></a>
    </div>
    {NOTE(p, 'hero-qn')}
    <div class="proof">
@@ -152,7 +152,7 @@ def home(p):
  <div class="wrap hxs-row"><div class="hx-tabs" role="tablist" aria-label="{x('What we make','Τι φτιάχνουμε')}">{tabs}</div></div>
  <div class="wrap">
   <div class="trust">
-   <p class="trust-h mono">{x('Trusted by brands across Cyprus','Μας εμπιστεύονται εταιρείες σε όλη την Κύπρο')}</p>
+   <p class="trust-h">{x('Trusted by brands across Cyprus','Μας εμπιστεύονται εταιρείες σε όλη την Κύπρο')}</p>
    <ul data-st>{''.join(f'<li>{t}</li>' for t in CLIENTS)}</ul>
   </div>
  </div>

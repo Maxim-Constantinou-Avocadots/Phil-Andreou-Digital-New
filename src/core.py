@@ -201,7 +201,7 @@ def layout(p, title, desc, body, active='', mbar=True, preload=None, noindex=Fal
         ss = ', '.join(f"{p.a(f'img/{preload}-{w}.webp')} {min(w, dims(preload)[0])}w" for w in ws)
         pl = f'<link rel="preload" as="image" imagesrcset="{ss}" imagesizes="100vw" fetchpriority="high">'
     sc = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ''
-    mb = f'<div class="mbar" id="mbar">{btn(p.u("contact.html"), x("Get a quote","Ζητήστε προσφορά"))}{btn(TELH, x("Call","Κλήση"), "l", "phone")}</div>' if mbar else ''
+    mb = f'<div class="mbar" id="mbar"><a class="mb-cta" href="{p.u("contact.html")}">{x("Get a quote","Ζητήστε προσφορά")}</a><a class="mb-tel" href="{TELH}">{ICON("phone","ic")}{x("Call","Κλήση")}</a></div>' if mbar else ''
     return f'''<!DOCTYPE html>
 <html lang="{p.lang}">
 <head>

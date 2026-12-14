@@ -81,7 +81,7 @@ const hs=$('#hs');if(hs){const track=$('#stack'),cards=[...track.children],hsb=$
  addEventListener('resize',hsSetup);hsSetup();addEventListener('load',hsSetup);}
 
 /* Mobile call-to-action bar appears after the hero */
-const mb=$('#mbar'),mt=$('.hero-acts,.pg-hero,.u-hero');
+const mb=$('#mbar'),mt=$('.hero-acts,.h-acts,.pg-hero,.u-hero');
 if(mb&&mt)new IntersectionObserver(([x])=>mb.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0)).observe(mt);
 
 
