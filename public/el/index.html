@@ -187,7 +187,7 @@
    </div>
   </div>
   <div class="form rv d1">
-   <form id="qf" novalidate data-next="thank-you.html" data-sending="Αποστολή…">
+   <form id="qf" novalidate data-next="thank-you.html" data-sending="Αποστολή…" data-lang="el" data-err="Λυπούμαστε, η αποστολή απέτυχε. Δοκιμάστε ξανά ή καλέστε μας στο 25 865 000.">
     <div class="steps" id="steps"><span class="on">01 · Υπηρεσία</span><span>02 · Στοιχεία</span></div>
     <div id="p1">
      <fieldset><legend>Τι χρειάζεστε;</legend><div class="picks" id="picks"><label class="pick"><input type="checkbox" name="svc" value="Ακρυλικά" data-k="acrylic"><span>Ακρυλικά</span></label><label class="pick"><input type="checkbox" name="svc" value="Τοποθετήσεις" data-k="installations"><span>Τοποθετήσεις</span></label><label class="pick"><input type="checkbox" name="svc" value="Λύσεις Εκθέσεων &amp; Προβολής" data-k="exhibition-display"><span>Λύσεις Εκθέσεων & Προβολής</span></label><label class="pick"><input type="checkbox" name="svc" value="Εκτυπώσεις Μεγάλου Μεγέθους" data-k="large-format-printing"><span>Εκτυπώσεις Μεγάλου Μεγέθους</span></label><label class="pick"><input type="checkbox" name="svc" value="other" data-k="other"><span>Κάτι άλλο</span></label></div></fieldset>
@@ -207,8 +207,9 @@
       <div class="field"><label for="date">Ημερομηνία <em>(προαιρετικό)</em></label><input id="date" name="date" type="date"></div>
      </div>
      <div class="field"><label for="msg">Λεπτομέρειες <em>(προαιρετικό)</em></label><textarea id="msg" name="msg" placeholder="Εσωτερικό ή εξωτερικό, πού θα τοποθετηθεί, αν χρειάζεται τοποθέτηση"></textarea></div>
-     <label class="drop" for="file"><svg class="ic"><use href="#i-upload"/></svg><span id="fn">Επισυνάψτε αρχεία (PDF, AI, JPG, PNG)</span></label><input id="file" name="file" type="file" hidden>
+     <p class="art-note">Έχετε σχέδιο ή αρχείο; Στείλτε το στο <a href="mailto:info@phil-andreou.com">info@phil-andreou.com</a> αφού στείλετε τη φόρμα.</p>
      <div class="foot"><button class="plain" type="button" id="back"><svg class="ic"><use href="#i-arrow-l"/></svg>Πίσω</button><button class="btn btn-r" type="submit" id="send"><span class="bt">Ζητήστε προσφορά</span><span class="bi" style="margin:0 0 0 3px"><svg class="ic"><use href="#i-arrow"/></svg></span></button></div>
+     <p class="fe" id="fe" role="alert" hidden></p>
      <p class="qn fm">Δωρεάν προσφορά, χωρίς δέσμευση. Απαντάμε μέσα σε μία εργάσιμη ημέρα.</p>
     </div>
    </form>

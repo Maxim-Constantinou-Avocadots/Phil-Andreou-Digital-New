@@ -84,6 +84,18 @@ const hs=$('#hs');if(hs){const track=$('#stack'),cards=[...track.children],hsb=$
 const mb=$('#mbar'),mt=$('.hero-acts,.pg-hero,.u-hero');
 if(mb&&mt)new IntersectionObserver(([x])=>mb.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0)).observe(mt);
 
+
+/* Wix Forms: the quote form posts into the "Quote request" form (dashboard: Wix Forms > Quote request) */
+const WF={client:'710e5e43-6292-4dd0-8e74-367f46678f91',form:'85797502-f61e-4af0-a9f4-8e2baa91a267',api:'https://www.wixapis.com',
+ f:{svc:'services_ocgwzk',name:'name_8k1922',phone:'phone_q7vrqf',email:'email_4348rn',company:'company_l69i28',size:'size_and_quantity_xotfhk',date:'needed_by_11f801',msg:'details_7rtrls',page:'page_wdv2cb'}};
+async function wfToken(fresh){const K='pa-wix-token';if(!fresh){try{const t=JSON.parse(localStorage.getItem(K)||'null');if(t&&t.exp>Date.now()+60000)return t.access}catch(_){}}
+ const r=await fetch(WF.api+'/oauth2/token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientId:WF.client,grantType:'anonymous'})});
+ if(!r.ok)throw new Error('token '+r.status);const j=await r.json();try{localStorage.setItem(K,JSON.stringify({access:j.access_token,exp:Date.now()+(j.expires_in||3600)*1000}))}catch(_){}return j.access_token}
+async function wfSubmit(values,retry){const tok=await wfToken(retry);
+ const r=await fetch(WF.api+'/form-submission-service/v4/submissions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:tok},body:JSON.stringify({submission:{formId:WF.form,submissions:values}})});
+ if((r.status===401||r.status===403)&&!retry)return wfSubmit(values,true);
+ if(!r.ok)throw new Error('submit '+r.status+' '+(await r.text()).slice(0,300));return r.json()}
+
 /* Enquiry form: two steps, inline checks, then the thank-you page */
 const qf=$('#qf');if(qf){const p1=$('#p1'),p2=$('#p2'),sp=$$('#steps span');
  const pre=new URLSearchParams(location.search).get('s');
@@ -91,13 +103,19 @@ const qf=$('#qf');if(qf){const p1=$('#p1'),p2=$('#p2'),sp=$$('#steps span');
  document.addEventListener('click',e=>{const g=e.target.closest('[data-pick]');if(!g)return;const b=qf.querySelector(`#picks input[data-k="${g.dataset.pick}"]`);if(b)b.checked=true});
  $('#go').addEventListener('click',()=>{p1.hidden=true;p2.hidden=false;sp[1].classList.add('on');$('#name').focus()});
  $('#back').addEventListener('click',()=>{p2.hidden=true;p1.hidden=false;sp[1].classList.remove('on')});
- $('#file').addEventListener('change',e=>{const f=e.target.files[0];if(f)$('#fn').textContent=f.name});
  const bad=(id,on)=>$('#f-'+id).classList.toggle('bad',on);
  ['name','phone','email'].forEach(id=>$('#'+id).addEventListener('input',()=>bad(id,false)));
  qf.addEventListener('submit',e=>{e.preventDefault();const n=$('#name').value.trim(),ph=$('#phone').value.trim(),em=$('#email').value.trim();
   bad('name',!n);bad('phone',!ph&&!em);bad('email',!!em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em));
   const f=qf.querySelector('.field.bad input');if(f){f.focus();return}
-  $('#send .bt').textContent=qf.dataset.sending;setTimeout(()=>{location.href=qf.dataset.next},700)});}
+  const btn=$('#send'),bt=$('#send .bt'),lbl=bt.textContent,fe=$('#fe');fe.hidden=true;btn.disabled=true;bt.textContent=qf.dataset.sending;
+  const v=id=>$('#'+id).value.trim(),svc=[...qf.querySelectorAll('#picks input:checked')].map(b=>b.dataset.k);
+  let tel=ph.replace(/[^\d+]/g,'');if(tel&&!tel.startsWith('+'))tel=(tel.startsWith('00')?'+'+tel.slice(2):(tel.length===8?'+357'+tel:'+'+tel));
+  const vals={[WF.f.name]:n,[WF.f.page]:location.pathname+' ('+qf.dataset.lang+')'};
+  if(svc.length)vals[WF.f.svc]=svc;if(tel)vals[WF.f.phone]=tel;if(em)vals[WF.f.email]=em;
+  [['company','company'],['size','size'],['date','date'],['msg','msg']].forEach(([id,k])=>{const x=v(id);if(x)vals[WF.f[k]]=x});
+  wfSubmit(vals).then(()=>{location.href=qf.dataset.next})
+   .catch(err=>{console.warn('Quote form',err);fe.textContent=qf.dataset.err;fe.hidden=false;btn.disabled=false;bt.textContent=lbl})});}
 
 /* Work slider on the home page */
 const ws=$('#ws');if(ws){const st=$('#wsStage'),T=$('#wsT'),N=$('#wsN'),S=[...st.children],B=[...$('#wsTh').children],D=6000;let cur=0,busy=false,tm=null,vis=false;

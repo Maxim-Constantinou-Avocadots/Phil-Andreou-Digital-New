@@ -592,3 +592,8 @@ body:has(.hx) .nav:not(.sc):not(:has(.dd:hover)):not(:has(.dd:focus-within)):not
  .drawer .dr-tel{text-align:left}
  .dr-qn{justify-content:flex-start;text-align:left;text-wrap:pretty}
 }
+
+.art-note{margin:6px 0 0;font:400 14px/1.5 Inter,sans-serif;color:var(--ink-3)}
+.art-note a{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.fe{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:#FBECEC;color:#9B1C1C;font:400 14px/1.5 Inter,sans-serif}
+#send[disabled]{opacity:.7;cursor:progress}

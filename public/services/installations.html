@@ -136,7 +136,7 @@
    </div>
   </div>
   <div class="form rv d1">
-   <form id="qf" novalidate data-next="../thank-you.html" data-sending="Sending…">
+   <form id="qf" novalidate data-next="../thank-you.html" data-sending="Sending…" data-lang="en" data-err="Sorry, that did not send. Please try again, or call us on 25 865 000.">
     <div class="steps" id="steps"><span class="on">01 · Service</span><span>02 · Details</span></div>
     <div id="p1">
      <fieldset><legend>What do you need?</legend><div class="picks" id="picks"><label class="pick"><input type="checkbox" name="svc" value="Acrylic" data-k="acrylic"><span>Acrylic</span></label><label class="pick"><input type="checkbox" name="svc" value="Installations" data-k="installations" checked><span>Installations</span></label><label class="pick"><input type="checkbox" name="svc" value="Exhibition &amp; Display Solutions" data-k="exhibition-display"><span>Exhibition & Display Solutions</span></label><label class="pick"><input type="checkbox" name="svc" value="Large Format Printing" data-k="large-format-printing"><span>Large Format Printing</span></label><label class="pick"><input type="checkbox" name="svc" value="other" data-k="other"><span>Something else</span></label></div></fieldset>
@@ -156,8 +156,9 @@
       <div class="field"><label for="date">Needed by <em>(optional)</em></label><input id="date" name="date" type="date"></div>
      </div>
      <div class="field"><label for="msg">Details <em>(optional)</em></label><textarea id="msg" name="msg" placeholder="Indoor or outdoor, where it goes, installation needed"></textarea></div>
-     <label class="drop" for="file"><svg class="ic"><use href="#i-upload"/></svg><span id="fn">Attach artwork (PDF, AI, JPG, PNG)</span></label><input id="file" name="file" type="file" hidden>
+     <p class="art-note">Have artwork or a sketch? Email it to <a href="mailto:info@phil-andreou.com">info@phil-andreou.com</a> after you send this.</p>
      <div class="foot"><button class="plain" type="button" id="back"><svg class="ic"><use href="#i-arrow-l"/></svg>Back</button><button class="btn btn-r" type="submit" id="send"><span class="bt">Get a quote</span><span class="bi" style="margin:0 0 0 3px"><svg class="ic"><use href="#i-arrow"/></svg></span></button></div>
+     <p class="fe" id="fe" role="alert" hidden></p>
      <p class="qn fm">Free quote, no obligation. We reply within one working day.</p>
     </div>
    </form>

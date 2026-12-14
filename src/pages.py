@@ -36,7 +36,7 @@ def quote_form(p, compact=False, pre=None):
     picks = ''.join(f'<label class="pick"><input type="checkbox" name="svc" value="{E(p.x(*s["name"]))}" data-k="{s["slug"]}"{" checked" if s["slug"]==pre else ""}><span>{p.x(*s["name"])}</span></label>' for s in SERVICES)
     picks += f'<label class="pick"><input type="checkbox" name="svc" value="other" data-k="other"><span>{x("Something else","Κάτι άλλο")}</span></label>'
     return f'''<div class="form rv d1">
-   <form id="qf" novalidate data-next="{p.u('thank-you.html')}" data-sending="{x('Sending…','Αποστολή…')}">
+   <form id="qf" novalidate data-next="{p.u('thank-you.html')}" data-sending="{x('Sending…','Αποστολή…')}" data-lang="{p.lang}" data-err="{x('Sorry, that did not send. Please try again, or call us on 25 865 000.','Λυπούμαστε, η αποστολή απέτυχε. Δοκιμάστε ξανά ή καλέστε μας στο 25 865 000.')}">
     <div class="steps" id="steps"><span class="on">01 · {x('Service','Υπηρεσία')}</span><span>02 · {x('Details','Στοιχεία')}</span></div>
     <div id="p1">
      <fieldset><legend>{x('What do you need?','Τι χρειάζεστε;')}</legend><div class="picks" id="picks">{picks}</div></fieldset>
@@ -56,8 +56,9 @@ def quote_form(p, compact=False, pre=None):
       <div class="field"><label for="date">{x('Needed by','Ημερομηνία')} <em>({x('optional','προαιρετικό')})</em></label><input id="date" name="date" type="date"></div>
      </div>
      <div class="field"><label for="msg">{x('Details','Λεπτομέρειες')} <em>({x('optional','προαιρετικό')})</em></label><textarea id="msg" name="msg" placeholder="{x('Indoor or outdoor, where it goes, installation needed','Εσωτερικό ή εξωτερικό, πού θα τοποθετηθεί, αν χρειάζεται τοποθέτηση')}"></textarea></div>
-     <label class="drop" for="file">{ICON('upload')}<span id="fn">{x('Attach artwork (PDF, AI, JPG, PNG)','Επισυνάψτε αρχεία (PDF, AI, JPG, PNG)')}</span></label><input id="file" name="file" type="file" hidden>
+     <p class="art-note">{x('Have artwork or a sketch? Email it to','Έχετε σχέδιο ή αρχείο; Στείλτε το στο')} <a href="mailto:{MAIL}">{MAIL}</a>{x(' after you send this.',' αφού στείλετε τη φόρμα.')}</p>
      <div class="foot"><button class="plain" type="button" id="back">{ICON('arrow-l')}{x('Back','Πίσω')}</button><button class="btn btn-r" type="submit" id="send"><span class="bt">{x('Get a quote','Ζητήστε προσφορά')}</span><span class="bi" style="margin:0 0 0 3px">{ICON('arrow')}</span></button></div>
+     <p class="fe" id="fe" role="alert" hidden></p>
      {NOTE(p, 'fm')}
     </div>
    </form>
