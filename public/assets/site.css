@@ -917,3 +917,10 @@ body:has(.hx) .nav:not(.sc):not(:has(.dd:hover)):not(:has(.dd:focus-within)):not
  .hx-t span{font-size:11px;line-height:1.2}
  .hx-t svg{width:18px;height:18px}
 }
+.qn{align-items:flex-start;text-align:left}
+.qn::before{margin-top:calc(.75em - 3px)}
+@media (max-width:1080px){
+ .drawer .dr-cta{justify-content:flex-start;padding:0 24px}
+ .drawer .dr-tel{text-align:left}
+ .dr-qn{justify-content:flex-start;text-align:left;text-wrap:pretty}
+}
