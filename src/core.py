@@ -140,11 +140,15 @@ def header(p, active):
     lang = (f'<div class="lang" role="group" aria-label="{x("Language","Γλώσσα")}">'
             f'<a href="{p.u(p.path,"en")}" hreflang="en" lang="en"{" class=\"on\" aria-current=\"true\"" if p.lang=="en" else ""}>EN</a>'
             f'<span aria-hidden="true">/</span><a href="{p.u(p.path,"el")}" hreflang="el" lang="el"{" class=\"on\" aria-current=\"true\"" if p.lang=="el" else ""}>ΕΛ</a></div>')
-    drawer = ''.join(f'<a href="{h}">{l}{ICON("arrow")}</a>' for h, l in [
+    drawer_main = ''.join(f'<a href="{h}">{l}</a>' for h, l in [
         (p.u('services.html'), x('Services','Υπηρεσίες')), (p.u('about.html'), x('About','Η εταιρεία')),
         (p.u('work.html'), x('Work','Έργα')), (p.u('news.html'), x('News','Νέα')),
         (p.u('contact.html'), x('Contact','Επικοινωνία'))])
-    drawer_sv = ''.join(f'<a class="sub" href="{p.u("services/"+sl+".html")}">{n}{ICON("arrow")}</a>' for sl, n, sh, im in sv)
+    drawer_sv = ''.join(f'<a href="{p.u("services/"+sl+".html")}">{n}</a>' for sl, n, sh, im in sv)
+    drawer = (f'<nav class="dr-main" aria-label="{x("Mobile","Κινητό μενού")}">{drawer_main}</nav>'
+              f'<div class="dr-sv"><p class="dr-h">{x("Our services","Οι υπηρεσίες μας")}</p>{drawer_sv}</div>'
+              f'<div class="dr-foot"><a class="nav-cta dr-cta" href="{p.u("contact.html")}">{x("Get a quote","Ζητήστε προσφορά")}</a>'
+              f'<a class="dr-tel" href="{TELH}">{TEL}</a>{NOTE(p, "dr-qn")}</div>')
     return f'''<header class="nav" id="nav">
  <div class="wrap">
   <div class="nav-in">
@@ -157,10 +161,10 @@ def header(p, active):
     {lang}
     <a class="nav-tel" href="{TELH}">{TEL}</a>
     <a class="nav-cta" href="{p.u('contact.html')}">{x('Get a quote','Ζητήστε προσφορά')}</a>
-    <button class="burger" type="button" aria-label="{x('Open menu','Άνοιγμα μενού')}" data-close="{x('Close menu','Κλείσιμο μενού')}" aria-expanded="false" aria-controls="drawer">{ICON('menu')}</button>
+    <button class="burger" type="button" aria-label="{x('Open menu','Άνοιγμα μενού')}" data-close="{x('Close menu','Κλείσιμο μενού')}" aria-expanded="false" aria-controls="drawer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/></svg></button>
    </div>
   </div>
-  <div class="drawer" id="drawer">{drawer}{drawer_sv}<a href="{TELH}">{TEL}{ICON('phone')}</a></div>
+  <div class="drawer" id="drawer">{drawer}</div>
  </div>
 </header>'''
 

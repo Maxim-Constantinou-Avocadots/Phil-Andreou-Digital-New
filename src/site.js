@@ -38,8 +38,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 /* Mobile menu */
 const bg=$('.burger'),dr=$('#drawer');
 if(bg){const lo=bg.getAttribute('aria-label'),lc=bg.dataset.close;
- bg.addEventListener('click',()=>{const o=dr.classList.toggle('open');bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?lc:lo);nav.classList.add('sc')});
- dr.addEventListener('click',e=>{if(e.target.closest('a')){dr.classList.remove('open');bg.setAttribute('aria-expanded','false')}});}
+ const setM=o=>{dr.classList.toggle('open',o);nav.classList.toggle('open',o);document.documentElement.classList.toggle('m-open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?lc:lo)};
+ bg.addEventListener('click',()=>setM(!dr.classList.contains('open')));
+ dr.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open')){setM(false);bg.focus()}});
+ addEventListener('resize',()=>{if(innerWidth>1080&&dr.classList.contains('open'))setM(false)});}
 
 /* Reveal: blur and rise, headings word by word, staggered children */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});
